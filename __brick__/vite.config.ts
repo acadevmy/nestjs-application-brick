@@ -17,6 +17,7 @@ export default defineConfig({
       exportName: 'viteNodeApp',
       tsCompiler: 'swc',
       initAppOnBoot: true,
+      outputFormat: 'es',
     }),
   ],
   optimizeDeps: {
