@@ -1,4 +1,4 @@
-import "./instrument";
+import '../instrument.js';
 
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -8,7 +8,6 @@ import helmet from 'helmet';
 
 import { AppModule } from './app.module';
 
-
 async function bootstrap(): Promise<INestApplication> {
   const app = await NestFactory.create(AppModule);
   app.enableCors();
@@ -16,16 +15,13 @@ async function bootstrap(): Promise<INestApplication> {
   app.use(cookieParser());
   app.use(helmet());
 
-  const config = new DocumentBuilder()
-    .setTitle('{{ applicationName }}')
-    .setDescription('')
-    .setVersion('1.0')
-    .build();
+  const config = new DocumentBuilder().setTitle('{{ applicationName }}').setDescription('').setVersion('1.0').build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
   return app;
 }
+
 export const viteNodeApp = bootstrap();
 
 async function main(): Promise<INestApplication> {
